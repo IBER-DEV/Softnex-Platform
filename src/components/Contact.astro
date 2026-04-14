@@ -1,0 +1,202 @@
+---
+// Contact Component - Softnex Platform
+---
+
+<section class="contact section" id="contact">
+  <div class="container">
+    <h2 class="section-title scroll-reveal">
+      <span class="gradient-text">Contacto</span>
+    </h2>
+    
+    <div class="contact-grid">
+      <div class="contact-info scroll-reveal-left">
+        <h3>¿Listo para transformar tu negocio?</h3>
+        <p class="contact-description">
+          Estamos listos para ayudarte a llevar tu empresa al siguiente nivel con 
+          soluciones tecnológicas a medida. Contáctanos y hablemos de tu proyecto.
+        </p>
+        
+        <div class="contact-links">
+          <a href="mailto:contacto@softnex.com" class="contact-link stagger-1">
+            <div class="contact-icon" aria-hidden="true"><i class="ti ti-mail"></i></div>
+            <div class="contact-details">
+              <span class="contact-label">Email</span>
+              <span class="contact-value">contacto@softnex.com</span>
+            </div>
+          </a>
+          
+          <a href="https://www.softnex.com" target="_blank" rel="noopener noreferrer" class="contact-link stagger-2">
+            <div class="contact-icon" aria-hidden="true"><i class="ti ti-world"></i></div>
+            <div class="contact-details">
+              <span class="contact-label">Web</span>
+              <span class="contact-value">www.softnex.com</span>
+            </div>
+          </a>
+        </div>
+      </div>
+      
+      <div class="contact-visual scroll-reveal-right">
+        <div class="cta-card">
+          <img
+            src="hero_de_una_202604141125.png"
+            alt="Softnex Platform"
+            class="cta-image"
+            loading="lazy"
+          />
+          <h4>Construyamos juntos</h4>
+          <p>Transformemos ideas en soluciones tecnológicas innovadoras</p>
+          <a href="mailto:contacto@softnex.com" class="btn-primary">
+            <span>Enviar Email</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    background: var(--color-bg-primary);
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+  
+  .contact::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 150px;
+    background: linear-gradient(180deg, var(--color-bg-secondary), transparent);
+    pointer-events: none;
+  }
+  
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-12);
+    max-width: 1000px;
+    margin: 0 auto;
+    align-items: center;
+  }
+  
+  .contact-info h3 {
+    font-family: var(--font-display);
+    font-size: var(--text-4xl);
+    margin-bottom: var(--space-6);
+    letter-spacing: 0.02em;
+    color: var(--color-text-primary);
+  }
+  
+  .contact-description {
+    color: var(--color-text-secondary);
+    font-size: var(--text-lg);
+    line-height: 1.7;
+    margin-bottom: var(--space-8);
+  }
+  
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-6);
+    background: var(--color-surface-1);
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-lg);
+    transition: all 0.3s var(--ease-out-quart);
+  }
+  
+  .contact-link:hover {
+    border-color: var(--color-border-strong);
+    transform: translateX(6px);
+    background: var(--color-surface-2);
+  }
+  
+  .contact-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    background: rgba(59, 130, 246, 0.08);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    color: var(--color-accent-blue);
+    font-size: 1.3rem;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  
+  .contact-label {
+    display: block;
+    font-size: var(--text-xs);
+    color: var(--color-text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-family: var(--font-data);
+  }
+  
+  .contact-value {
+    color: var(--color-text-primary);
+    font-weight: 500;
+  }
+  
+  .cta-card {
+    background: var(--color-surface-2);
+    backdrop-filter: blur(20px);
+    border-radius: var(--radius-xl);
+    padding: var(--space-8);
+    text-align: center;
+    border: 1px solid var(--color-border-soft);
+    box-shadow: var(--shadow-lg);
+    transition: all 0.4s var(--ease-out-quart);
+  }
+  
+  .cta-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--color-border-strong);
+  }
+  
+  .cta-image {
+    width: 100%;
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-6);
+    border: 1px solid var(--color-border-soft);
+  }
+  
+  .cta-card h4 {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-3);
+    color: var(--color-text-primary);
+  }
+  
+  .cta-card p {
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-6);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 768px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+    }
+    .contact-info h3 {
+      font-size: var(--text-3xl);
+    }
+  }
+</style>

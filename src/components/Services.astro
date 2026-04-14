@@ -1,0 +1,176 @@
+---
+// Services Component - Softnex Platform
+---
+
+<section class="services section" id="services">
+  <div class="container">
+    <h2 class="section-title scroll-reveal">
+      <span class="gradient-text">Servicios</span>
+    </h2>
+    
+    <p class="services-subtitle scroll-reveal">
+      Soluciones tecnológicas completas para llevar tu negocio al siguiente nivel
+    </p>
+    
+    <div class="services-grid">
+      <div class="service-card scroll-reveal-scale stagger-1">
+        <div class="service-icon"><i class="ti ti-cloud-computing"></i></div>
+        <h3>Plataformas SaaS</h3>
+        <p>Desarrollo de software como servicio con arquitecturas modernas, multi-tenant y listas para escalar.</p>
+        <div class="service-tag">Core</div>
+      </div>
+      
+      <div class="service-card scroll-reveal-scale stagger-2">
+        <div class="service-icon"><i class="ti ti-robot"></i></div>
+        <h3>Automatización de Procesos</h3>
+        <p>Optimizamos flujos de trabajo empresariales eliminando tareas repetitivas y aumentando la eficiencia operativa.</p>
+        <div class="service-tag">Eficiencia</div>
+      </div>
+      
+      <div class="service-card scroll-reveal-scale stagger-3">
+        <div class="service-icon"><i class="ti ti-plug-connected"></i></div>
+        <h3>Integración de Sistemas</h3>
+        <p>Conectamos tus sistemas existentes para que los datos fluyan sin fricciones entre todas tus plataformas.</p>
+        <div class="service-tag">Conectividad</div>
+      </div>
+      
+      <div class="service-card scroll-reveal-scale stagger-4">
+        <div class="service-icon"><i class="ti ti-api"></i></div>
+        <h3>Desarrollo de APIs</h3>
+        <p>APIs RESTful y GraphQL robustas, documentadas y seguras para potenciar tus integraciones.</p>
+        <div class="service-tag">Backend</div>
+      </div>
+      
+      <div class="service-card scroll-reveal-scale stagger-5">
+        <div class="service-icon"><i class="ti ti-server-2"></i></div>
+        <h3>Soluciones Cloud</h3>
+        <p>Infraestructura escalable en la nube con AWS, GCP y Azure. Alta disponibilidad garantizada.</p>
+        <div class="service-tag">Cloud</div>
+      </div>
+      
+      <div class="service-card scroll-reveal-scale stagger-6">
+        <div class="service-icon"><i class="ti ti-palette"></i></div>
+        <h3>UX/UI Optimizada</h3>
+        <p>Interfaces modernas e intuitivas que priorizan la experiencia del usuario y la conversión.</p>
+        <div class="service-tag">Frontend</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .services {
+    background: var(--color-bg-secondary);
+    position: relative;
+  }
+
+  .services::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 150px;
+    background: linear-gradient(180deg, var(--color-bg-primary), transparent);
+    pointer-events: none;
+  }
+  
+  .services-subtitle {
+    text-align: center;
+    color: var(--color-text-secondary);
+    font-size: var(--text-lg);
+    max-width: 600px;
+    margin: calc(-1 * var(--space-8)) auto var(--space-12);
+  }
+  
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-8);
+  }
+  
+  .service-card {
+    background: var(--color-surface-1);
+    backdrop-filter: blur(15px);
+    padding: var(--space-8);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border-soft);
+    transition: all 0.4s var(--ease-out-quart);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-brand);
+    opacity: 0;
+    transition: opacity 0.3s var(--ease-out-quart);
+  }
+  
+  .service-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--color-border-strong);
+    box-shadow: var(--shadow-lg);
+  }
+  
+  .service-card:hover::before {
+    opacity: 1;
+  }
+  
+  .service-icon {
+    width: 64px;
+    height: 64px;
+    margin-bottom: var(--space-6);
+    border-radius: var(--radius-lg);
+    background: rgba(59, 130, 246, 0.08);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    color: var(--color-accent-blue);
+    font-size: 1.6rem;
+    display: grid;
+    place-items: center;
+    transition: all 0.3s var(--ease-out-quart);
+  }
+  
+  .service-card:hover .service-icon {
+    background: rgba(59, 130, 246, 0.15);
+    border-color: rgba(59, 130, 246, 0.45);
+    transform: scale(1.1);
+  }
+  
+  .service-card h3 {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-3);
+    color: var(--color-text-primary);
+  }
+  
+  .service-card p {
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+    margin-bottom: var(--space-4);
+  }
+  
+  .service-tag {
+    display: inline-block;
+    padding: var(--space-1) var(--space-3);
+    background: rgba(6, 182, 212, 0.08);
+    border: 1px solid rgba(6, 182, 212, 0.2);
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    color: var(--color-accent-cyan);
+    font-family: var(--font-data);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 768px) {
+    .services-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

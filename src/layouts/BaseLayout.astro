@@ -1,0 +1,163 @@
+---
+// Main Layout - Softnex Platform
+import '../styles/global.css';
+import '../styles/animations.css';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Softnex Platform - Desarrollo de soluciones SaaS modernas, escalables y orientadas a resultados" } = Astro.props;
+const baseUrl = Astro.site ?? Astro.url;
+const basePath = import.meta.env.BASE_URL;
+const canonicalURL = new URL(Astro.url.pathname, baseUrl).toString();
+const ogImage = new URL(`${basePath}Gente_usando_software_202604141125.png`, baseUrl).toString();
+const organizationJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Softnex Platform',
+  description,
+  url: canonicalURL,
+  image: ogImage,
+  email: 'contacto@softnex.com',
+  sameAs: ['https://www.softnex.com'],
+  knowsAbout: ['SaaS Development', 'Software Engineering', 'Cloud Solutions', 'API Development', 'Business Automation']
+};
+---
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content={description}>
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="author" content="Softnex Platform">
+    <meta name="theme-color" content="#0a0e14">
+    <link rel="canonical" href={canonicalURL}>
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title}>
+    <meta property="og:description" content={description}>
+    <meta property="og:type" content="website">
+    <meta property="og:url" content={canonicalURL}>
+    <meta property="og:site_name" content="Softnex Platform">
+    <meta property="og:locale" content="es_CO">
+    <meta property="og:image" content={ogImage}>
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content={title}>
+    <meta name="twitter:description" content={description}>
+    <meta name="twitter:image" content={ogImage}>
+
+    <script type="application/ld+json" set:html={JSON.stringify(organizationJsonLd)}></script>
+
+    <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.41.1/dist/tabler-icons.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <title>{title}</title>
+
+    <style>
+      body { margin: 0; padding: 0; }
+    </style>
+  </head>
+  <body>
+    <Navigation />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    
+    <script>
+      (() => {
+        const gsapLib = (window as any).gsap;
+        const scrollTriggerLib = (window as any).ScrollTrigger;
+
+        if (!gsapLib || !scrollTriggerLib) return;
+
+        gsapLib.registerPlugin(scrollTriggerLib);
+
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        const highlightNav = () => {
+          const scrollPos = window.scrollY + 110;
+          sections.forEach((section) => {
+            const el = section as HTMLElement;
+            const top = el.offsetTop;
+            const height = el.offsetHeight;
+            const id = section.getAttribute('id');
+            if (scrollPos >= top && scrollPos < top + height) {
+              navLinks.forEach((link) => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${id}`) link.classList.add('active');
+              });
+            }
+          });
+        };
+
+        window.addEventListener('scroll', highlightNav, { passive: true });
+        highlightNav();
+
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener('click', (event) => {
+            const href = anchor.getAttribute('href');
+            if (!href) return;
+            const target = document.querySelector(href);
+            if (!target) return;
+            event.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+
+        if (!prefersReducedMotion) {
+          gsapLib.from('.hero-subtitle', { y: -26, opacity: 0, duration: 0.8, ease: 'power3.out' });
+          gsapLib.from('.hero-title .line-1, .hero-title .line-2', { y: 56, opacity: 0, duration: 1.05, stagger: 0.12, ease: 'power4.out' });
+          gsapLib.from('.hero-description', { y: 28, opacity: 0, duration: 0.85, delay: 0.35, ease: 'power3.out' });
+          gsapLib.from('.hero-cta a', { y: 24, opacity: 0, duration: 0.75, stagger: 0.1, delay: 0.45, ease: 'power3.out' });
+          gsapLib.from('.hero-stats .stat', { y: 20, opacity: 0, duration: 0.7, stagger: 0.08, delay: 0.65, ease: 'power2.out' });
+
+          gsapLib.utils.toArray('.scroll-reveal').forEach((element: Element) => {
+            gsapLib.fromTo(element, { y: 42, opacity: 0 }, {
+              y: 0, opacity: 1, duration: 0.95, ease: 'power3.out',
+              scrollTrigger: { trigger: element, start: 'top 84%', toggleActions: 'play none none reverse' }
+            });
+          });
+
+          gsapLib.utils.toArray('.scroll-reveal-left').forEach((element: Element) => {
+            gsapLib.fromTo(element, { x: -56, opacity: 0 }, {
+              x: 0, opacity: 1, duration: 0.9, ease: 'power3.out',
+              scrollTrigger: { trigger: element, start: 'top 82%', toggleActions: 'play none none reverse' }
+            });
+          });
+
+          gsapLib.utils.toArray('.scroll-reveal-right').forEach((element: Element) => {
+            gsapLib.fromTo(element, { x: 56, opacity: 0 }, {
+              x: 0, opacity: 1, duration: 0.9, ease: 'power3.out',
+              scrollTrigger: { trigger: element, start: 'top 82%', toggleActions: 'play none none reverse' }
+            });
+          });
+
+          gsapLib.utils.toArray('.scroll-reveal-scale').forEach((element: Element) => {
+            gsapLib.fromTo(element, { scale: 0.9, opacity: 0 }, {
+              scale: 1, opacity: 1, duration: 0.75, ease: 'power2.out',
+              scrollTrigger: { trigger: element, start: 'top 86%', toggleActions: 'play none none reverse' }
+            });
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
